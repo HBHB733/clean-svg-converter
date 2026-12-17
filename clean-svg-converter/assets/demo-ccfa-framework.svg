@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="410" viewBox="0 0 1100 410">
+  <defs>
+    <marker id="arrow-main" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#2B6CB0"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#6A9BC7"/>
+    </marker>
+    <marker id="arrow-grad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#1E5693"/>
+    </marker>
+  </defs>
+
+  <g id="background">
+    <rect x="0" y="0" width="1100" height="410" fill="#FFFFFF"/>
+  </g>
+
+  <g id="stage-containers">
+    <!-- Stage 1 -->
+    <rect x="20" y="20" width="278" height="330" rx="14" fill="#F4F8FC" stroke="#C5DCF0" stroke-width="1.4"/>
+    <!-- Stage 2 -->
+    <rect x="330" y="20" width="460" height="330" rx="14" fill="#F4F8FC" stroke="#C5DCF0" stroke-width="1.4"/>
+    <!-- Stage 3 -->
+    <rect x="822" y="20" width="258" height="330" rx="14" fill="#F4F8FC" stroke="#C5DCF0" stroke-width="1.4"/>
+    <!-- Dashed Training-Only Subzone inside Stage 2 -->
+    <rect x="348" y="218" width="424" height="114" rx="10" fill="#FFFFFF" stroke="#90B8DC" stroke-width="1.2" stroke-dasharray="5,4"/>
+  </g>
+
+  <g id="modules">
+    <!-- 2.5D Stacked Input Tensors -->
+    <rect x="64" y="84" width="44" height="56" rx="4" fill="#D6E8FA" stroke="#5B92C9" stroke-width="1.2"/>
+    <rect x="56" y="90" width="44" height="56" rx="4" fill="#EBF4FD" stroke="#4A89C7" stroke-width="1.2"/>
+    <rect x="48" y="96" width="44" height="56" rx="4" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.6"/>
+
+    <!-- Encoder A -->
+    <rect x="140" y="90" width="140" height="64" rx="8" fill="#FFFFFF" stroke="#5B92C9" stroke-width="1.6"/>
+
+    <!-- Token Sequence Row -->
+    <rect x="46" y="242" width="18" height="22" rx="3" fill="#D6E8FA" stroke="#1E5693" stroke-width="1.2"/>
+    <rect x="68" y="242" width="18" height="22" rx="3" fill="#EBF4FD" stroke="#5B92C9" stroke-width="1.2"/>
+    <rect x="90" y="242" width="18" height="22" rx="3" fill="#FFFFFF" stroke="#5B92C9" stroke-width="1.2"/>
+
+    <!-- Reference Encoder B (Frozen) -->
+    <rect x="140" y="222" width="140" height="64" rx="8" fill="#F1F5F9" stroke="#7B8FA3" stroke-width="1.6"/>
+
+    <!-- Stage 2 Core Modules -->
+    <rect x="364" y="78" width="184" height="78" rx="9" fill="#EBF4FD" stroke="#2B6CB0" stroke-width="1.8"/>
+    <rect x="598" y="78" width="174" height="78" rx="9" fill="#FFFFFF" stroke="#5B92C9" stroke-width="1.6"/>
+
+    <!-- Operator Circle (Add/Residual) -->
+    <circle cx="573" cy="117" r="13" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.6"/>
+
+    <!-- Training-Only Alignment Modules -->
+    <rect x="364" y="232" width="184" height="64" rx="8" fill="#ECF8F8" stroke="#31828A" stroke-width="1.6"/>
+    <rect x="582" y="232" width="176" height="64" rx="8" fill="#EBF4FD" stroke="#2B6CB0" stroke-width="1.6"/>
+
+    <!-- Stage 3 Prediction Head & Objective -->
+    <rect x="846" y="82" width="210" height="70" rx="10" fill="#D6E8FA" stroke="#1E5693" stroke-width="1.8"/>
+    <rect x="846" y="224" width="210" height="80" rx="10" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.6"/>
+  </g>
+
+  <g id="connectors">
+    <!-- Input A -> Encoder A -->
+    <line x1="108" y1="122" x2="137" y2="122" stroke="#2B6CB0" stroke-width="1.8" marker-end="url(#arrow-main)"/>
+    <!-- Input B -> Encoder B -->
+    <line x1="108" y1="253" x2="137" y2="253" stroke="#6A9BC7" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+    <!-- Encoder A -> Core Attention -->
+    <path d="M 280 112 L 361 112" fill="none" stroke="#2B6CB0" stroke-width="1.8" marker-end="url(#arrow-main)"/>
+    <!-- Encoder B -> Core Attention (clean corridor between Stage 1 & Stage 2) -->
+    <path d="M 280 244 L 308 244 Q 314 244 314 238 L 314 140 Q 314 134 320 134 L 361 134" fill="none" stroke="#6A9BC7" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+    <!-- Core Attention -> Operator Circle -> FFN -->
+    <line x1="548" y1="117" x2="558" y2="117" stroke="#2B6CB0" stroke-width="1.8"/>
+    <line x1="586" y1="117" x2="595" y2="117" stroke="#2B6CB0" stroke-width="1.8"/>
+    <!-- Residual Skip strictly inside Stage 2 -->
+    <path d="M 344 112 L 344 64 Q 344 58 350 58 L 567 58 Q 573 58 573 64 L 573 101" fill="none" stroke="#6A9BC7" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrow-muted)"/>
+    <!-- FFN -> Task Head -->
+    <line x1="772" y1="117" x2="843" y2="117" stroke="#2B6CB0" stroke-width="1.8" marker-end="url(#arrow-main)"/>
+    <!-- FFN -> Contrastive Alignment (clean vertical drop) -->
+    <line x1="670" y1="156" x2="670" y2="229" stroke="#2B6CB0" stroke-width="1.6" marker-end="url(#arrow-main)"/>
+    <!-- Reference Encoder -> Queue -->
+    <line x1="280" y1="264" x2="361" y2="264" stroke="#6A9BC7" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+    <!-- Queue -> Contrastive Alignment -->
+    <line x1="548" y1="264" x2="579" y2="264" stroke="#2B6CB0" stroke-width="1.6" marker-end="url(#arrow-main)"/>
+    <!-- Contrastive Alignment -> Objective -->
+    <line x1="758" y1="264" x2="843" y2="264" stroke="#1E5693" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-grad)"/>
+    <!-- Task Head -> Objective -->
+    <line x1="951" y1="152" x2="951" y2="221" stroke="#1E5693" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-grad)"/>
+    <!-- Gradient feedback Queue/Alignment -> Core Attention -->
+    <line x1="456" y1="232" x2="456" y2="159" stroke="#1E5693" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow-grad)"/>
+    <!-- Clean white halo behind Grad label -->
+    <rect x="421" y="182" width="70" height="19" rx="4" fill="#F4F8FC" opacity="0.96"/>
+  </g>
+
+  <g id="labels" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif">
+    <!-- Stage Titles -->
+    <text x="159" y="45" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E5693">(a) Multi-Source Encoding</text>
+    <text x="560" y="45" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E5693">(b) Selective Interaction &amp; Alignment</text>
+    <text x="951" y="45" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E5693">(c) Prediction &amp; Objective</text>
+
+    <!-- Stage 1 Labels -->
+    <text x="76" y="176" text-anchor="middle" font-size="12" font-weight="600" fill="#1A365D">Input Tensor</text>
+    <text x="76" y="191" text-anchor="middle" font-family="Times New Roman, Georgia, serif" font-style="italic" font-size="11.5" fill="#4A6580">X &#x2208; R<tspan dy="-4" font-size="8.5">H&#xD7;W&#xD7;C</tspan></text>
+    <text x="210" y="118" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1A365D">Backbone Encoder</text>
+    <text x="210" y="137" text-anchor="middle" font-size="11.5" fill="#4A6580">Trainable (Stages 1&#x2013;4)</text>
+
+    <text x="77" y="286" text-anchor="middle" font-size="12" font-weight="600" fill="#1A365D">Token Sequence</text>
+    <text x="77" y="302" text-anchor="middle" font-family="Times New Roman, Georgia, serif" font-style="italic" font-size="11.5" fill="#4A6580">T = [t<tspan dy="3" font-size="8.5">1</tspan><tspan dy="-3">, &#x2026;, t</tspan><tspan dy="3" font-size="8.5">N</tspan><tspan dy="-3">]</tspan></text>
+    <text x="210" y="250" text-anchor="middle" font-size="13.5" font-weight="600" fill="#334E68">Reference Encoder</text>
+    <text x="210" y="269" text-anchor="middle" font-size="11.5" fill="#4A6580">EMA / Frozen Weights</text>
+
+    <!-- Stage 2 Labels -->
+    <text x="456" y="106" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1A365D">Adaptive Cross-Attention</text>
+    <text x="456" y="126" text-anchor="middle" font-family="Times New Roman, Georgia, serif" font-size="12.5" fill="#4A6580">Softmax(<tspan font-style="italic">QK</tspan><tspan dy="-4" font-size="9">T</tspan><tspan dy="4"> / &#x221A;</tspan><tspan font-style="italic">d</tspan>)<tspan font-style="italic">V</tspan></text>
+    <text x="456" y="144" text-anchor="middle" font-size="11" fill="#4A6580">Dynamic Feature Gating</text>
+
+    <text x="573" y="122.5" text-anchor="middle" font-size="16" font-weight="600" fill="#1A365D">&#x2295;</text>
+
+    <text x="685" y="112" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1A365D">Feed-Forward &amp; Norm</text>
+    <text x="685" y="132" text-anchor="middle" font-size="11.5" fill="#4A6580">LayerNorm + Residual FFN</text>
+
+    <text x="456" y="260" text-anchor="middle" font-size="13" font-weight="600" fill="#164E54">Positive / Negative Queue</text>
+    <text x="456" y="280" text-anchor="middle" font-size="11" fill="#31828A">Hard-Sample Mining</text>
+
+    <text x="670" y="260" text-anchor="middle" font-size="13" font-weight="600" fill="#1A365D">Contrastive Alignment</text>
+    <text x="670" y="280" text-anchor="middle" font-family="Times New Roman, Georgia, serif" font-size="12" fill="#4A6580">sim(<tspan font-style="italic">q, k</tspan><tspan dy="-4" font-size="9">+</tspan><tspan dy="4">) vs. sim(</tspan><tspan font-style="italic">q, k</tspan><tspan dy="-4" font-size="9">&#x2212;</tspan><tspan dy="4">)</tspan></text>
+
+    <!-- Training-Only Subtitle neatly at bottom of dashed subzone (zero arrow collision!) -->
+    <text x="560" y="319" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4A6580">Training-Only Supervision Branch (Disabled at Inference)</text>
+
+    <text x="456" y="195" text-anchor="middle" font-size="11" font-weight="600" fill="#1E5693">Grad &#x2207;L</text>
+
+    <!-- Stage 3 Labels -->
+    <text x="951" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="#102A43">Task Prediction Head</text>
+    <text x="951" y="132" text-anchor="middle" font-size="11.5" fill="#1E5693">Pooling + Linear Projection &#x177;</text>
+
+    <text x="951" y="254" text-anchor="middle" font-size="14" font-weight="700" fill="#1A365D">Joint Training Objective</text>
+    <text x="951" y="278" text-anchor="middle" font-family="Times New Roman, Georgia, serif" font-size="14" fill="#1A365D"><tspan font-style="italic">L</tspan><tspan dy="3" font-size="10">total</tspan><tspan dy="-3"> = </tspan><tspan font-style="italic">L</tspan><tspan dy="3" font-size="10">task</tspan><tspan dy="-3"> + &#x3BB;</tspan><tspan font-style="italic">L</tspan><tspan dy="3" font-size="10">align</tspan></text>
+
+    <!-- Bottom Legend Bar -->
+    <line x1="258" y1="380" x2="294" y2="380" stroke="#2B6CB0" stroke-width="1.8" marker-end="url(#arrow-main)"/>
+    <text x="304" y="384" font-size="12" fill="#4A6580">Forward Feature Flow</text>
+
+    <line x1="484" y1="380" x2="520" y2="380" stroke="#6A9BC7" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+    <text x="530" y="384" font-size="12" fill="#4A6580">Auxiliary / Skip Path</text>
+
+    <line x1="704" y1="380" x2="740" y2="380" stroke="#1E5693" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-grad)"/>
+    <text x="750" y="384" font-size="12" fill="#4A6580">Training-Only Loss / Gradient</text>
+  </g>
+</svg>
